@@ -34,6 +34,7 @@ jobs:
             echo "gta2slte-opensuse" > /etc/hostname
             printf "127.0.0.1 localhost\n127.0.1.1 gta2slte-opensuse\n" > /etc/hosts
 
+            for g in wheel video audio render; do groupadd -f "$g"; done
             id opensuse >/dev/null 2>&1 || useradd -m -s /bin/bash -G wheel,video,audio,render opensuse
             echo "opensuse:opensuse" | chpasswd
             echo "root:opensuse" | chpasswd
