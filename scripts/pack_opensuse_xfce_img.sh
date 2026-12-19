@@ -11,6 +11,7 @@ fi
 
 TARBALL="${1:-/home/Ducthinh/Downloads/opensuse-tumbleweed-xfce-arm64-rootfs.tar.gz}"
 WORK_DIR="/home/Ducthinh/ubuntu-t385"
+SUSE_DIR="/home/Ducthinh/opensuse-t385"
 PMOS_DIR="/home/Ducthinh/samsung-t385-postmarketos"
 OUT_DIR="$WORK_DIR/out"
 ROOTFS="$WORK_DIR/rootfs-opensuse-xfce"
@@ -67,12 +68,12 @@ for fw in a300_pm4.fw a300_pfp.fw; do
     done
 done
 
-if [[ -f "$WORK_DIR/repo-device/audio/HiFi.conf" ]]; then
-    cp "$WORK_DIR/repo-device/audio/HiFi.conf" "$ROOTFS/usr/share/alsa/ucm2/Samsung/gta2slte/HiFi.conf"
+if [[ -f "$SUSE_DIR/repo-device/audio/HiFi.conf" ]]; then
+    cp "$SUSE_DIR/repo-device/audio/HiFi.conf" "$ROOTFS/usr/share/alsa/ucm2/Samsung/gta2slte/HiFi.conf"
     chmod 644 "$ROOTFS/usr/share/alsa/ucm2/Samsung/gta2slte/HiFi.conf"
 fi
-if [[ -f "$WORK_DIR/repo-device/audio/gta2slte.conf" ]]; then
-    cp "$WORK_DIR/repo-device/audio/gta2slte.conf" "$ROOTFS/usr/share/alsa/ucm2/Samsung/gta2slte/gta2slte.conf"
+if [[ -f "$SUSE_DIR/repo-device/audio/gta2slte.conf" ]]; then
+    cp "$SUSE_DIR/repo-device/audio/gta2slte.conf" "$ROOTFS/usr/share/alsa/ucm2/Samsung/gta2slte/gta2slte.conf"
     chmod 644 "$ROOTFS/usr/share/alsa/ucm2/Samsung/gta2slte/gta2slte.conf"
     ln -sf ../../Samsung/gta2slte/gta2slte.conf "$ROOTFS/usr/share/alsa/ucm2/conf.d/samsung-gta2slt/samsung-gta2slte.conf"
     ln -sf ../../Samsung/gta2slte/gta2slte.conf "$ROOTFS/usr/share/alsa/ucm2/conf.d/samsung-gta2slte/samsung-gta2slte.conf"
@@ -168,7 +169,7 @@ RemainAfterExit=yes
 WantedBy=multi-user.target
 EOF
 
-cp "$WORK_DIR/repo-device/scripts/t385-charger-enable.sh" "$ROOTFS/usr/local/sbin/t385-charger-enable.sh"
+cp "$SUSE_DIR/repo-device/scripts/t385-charger-enable.sh" "$ROOTFS/usr/local/sbin/t385-charger-enable.sh"
 chmod 755 "$ROOTFS/usr/local/sbin/t385-charger-enable.sh"
 
 cat > "$ROOTFS/etc/systemd/system/t385-charger-enable.service" << 'EOF'
@@ -240,11 +241,11 @@ RemainAfterExit=yes
 WantedBy=multi-user.target
 EOF
 
-cp "$WORK_DIR/repo-device/scripts/to-android" "$ROOTFS/usr/local/bin/to-android"
-cp "$WORK_DIR/repo-device/scripts/otg-on" "$ROOTFS/usr/local/bin/otg-on"
-cp "$WORK_DIR/repo-device/scripts/otg-off" "$ROOTFS/usr/local/bin/otg-off"
-cp "$WORK_DIR/repo-device/scripts/t385-rotate" "$ROOTFS/usr/local/bin/t385-rotate"
-cp "$WORK_DIR/repo-device/scripts/t385-autorotate.py" "$ROOTFS/usr/local/bin/t385-autorotate.py"
+cp "$SUSE_DIR/repo-device/scripts/to-android" "$ROOTFS/usr/local/bin/to-android"
+cp "$SUSE_DIR/repo-device/scripts/otg-on" "$ROOTFS/usr/local/bin/otg-on"
+cp "$SUSE_DIR/repo-device/scripts/otg-off" "$ROOTFS/usr/local/bin/otg-off"
+cp "$SUSE_DIR/repo-device/scripts/t385-rotate" "$ROOTFS/usr/local/bin/t385-rotate"
+cp "$SUSE_DIR/repo-device/scripts/t385-autorotate.py" "$ROOTFS/usr/local/bin/t385-autorotate.py"
 chmod 755 "$ROOTFS/usr/local/bin/to-android" "$ROOTFS/usr/local/bin/otg-on" "$ROOTFS/usr/local/bin/otg-off" "$ROOTFS/usr/local/bin/t385-rotate" "$ROOTFS/usr/local/bin/t385-autorotate.py"
 
 mkdir -p "$ROOTFS/home/opensuse/.config/autostart"
