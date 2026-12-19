@@ -18,18 +18,18 @@ jobs:
           docker exec "$CNAME" sh -euc '
             zypper --non-interactive refresh
             zypper --non-interactive install --no-recommends \
-              systemd systemd-sysvinit udev kmod sudo shadow timezone ca-certificates \
-              dbus-1-x11 dracut dosfstools parted e2fsprogs rsync \
+              systemd udev kmod sudo shadow timezone ca-certificates \
+              dbus-1 dracut dosfstools parted e2fsprogs rsync \
               openssh avahi NetworkManager wpa_supplicant \
               iproute2 iputils curl wget git htop nano \
-              i2c-tools gpiod python3 upower chrony zram-generator \
+              i2c-tools libgpiod-utils python3-base upower chrony zram-generator \
               lightdm lightdm-gtk-greeter xorg-x11-server xf86-input-libinput xrandr xinput \
               xfce4-session xfwm4 xfdesktop xfce4-panel xfce4-settings xfce4-terminal \
               xfce4-power-manager xfce4-pulseaudio-plugin thunar gvfs \
-              tango-icon-theme noto-sans-fonts librsvg-2-2 \
+              tango-icon-theme google-noto-sans-fonts librsvg-2-2 \
               Mesa-dri Mesa-libGL1 Mesa-libEGL1 Mesa-demo-x \
               pipewire pipewire-pulseaudio wireplumber alsa-utils alsa-ucm-conf pavucontrol \
-              bluez blueman rfkill onboard
+              bluez blueman onboard
 
             echo "gta2slte-opensuse" > /etc/hostname
             printf "127.0.0.1 localhost\n127.0.1.1 gta2slte-opensuse\n" > /etc/hosts
