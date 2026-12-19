@@ -1,6 +1,6 @@
-# Ubuntu 24.04 Server Device Config & Triple-Boot Tools — Samsung SM-T385 (`gta2slte`)
+# openSUSE Tumbleweed Device Config & Image Builder — Samsung SM-T385 (`gta2slte`)
 
-Device configs, triple-boot switcher scripts, and image builder for running **Ubuntu 24.04 (Noble) ARM64 Server** (`gta2slte-server`, ~179 MB RAM idle, ~569 MB disk) alongside **Ubuntu 24.04 Desktop** and **LineageOS 24.0** on **Samsung Galaxy Tab A 8.0 (2017) LTE (`SM-T385` / `gta2slte`)**.
+Device configs, hardware fix scripts, and eMMC image packer (`dracut`, `zram-generator`, PipeWire UCM2, `SM5703 GPIO 129` charging, `t385-autorotate.py`) for running **openSUSE Tumbleweed ARM64 XFCE** (`gta2slte-opensuse`) on **Samsung Galaxy Tab A 8.0 (2017) LTE (`SM-T385` / `gta2slte`)**.
 
 Companion repositories (`tumbleweed-xfce` branch):
 - Kernel & DTS: [`opensuse_kernel_samsung_msm8937`](https://github.com/Ducthinh2014123/opensuse_kernel_samsung_msm8937) (`tumbleweed-xfce` branch)
